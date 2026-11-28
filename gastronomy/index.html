@@ -20,18 +20,40 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
 
+        html { scroll-behavior: smooth; }
+
         body {
             background: linear-gradient(135deg, #00240E 0%, #00401A 60%, #001809 100%);
             color: var(--pure-white);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            position: relative;
             top: 0 !important;
+        }
+
+        /* Fixed watermark that stays in place while page scrolls */
+        .page-fixed-watermark {
+            position: fixed;
+            inset: 0;
+            background: url("../watermark.logo.png") center center no-repeat;
+            background-size: min(520px, 76vw);
+            opacity: 0.18;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        header,
+        section,
+        main,
+        footer {
+            position: relative;
+            z-index: 2;
         }
 
         header {
             padding: 18px 30px;
-            background: rgba(0, 36, 14, 0.9);
+            background: rgba(0, 36, 14, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--glass-border);
             display: flex;
@@ -39,7 +61,7 @@
             align-items: center;
             position: sticky;
             top: 0;
-            z-index: 100;
+            z-index: 120;
             flex-wrap: wrap;
             gap: 15px;
         }
@@ -75,7 +97,13 @@
             cursor: pointer;
         }
 
-        .btn-nav:hover { background: var(--accent-gold); color: var(--text-dark); border-color: var(--accent-gold); }
+        .btn-nav:hover,
+        .btn-nav.menu-trigger {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            border-color: var(--accent-gold);
+            font-weight: 700;
+        }
 
         .lang-dropdown-container { position: relative; display: inline-block; }
         .lang-menu {
@@ -89,8 +117,118 @@
         .lang-option:hover { background: var(--accent-gold); color: var(--text-dark); }
         #google_translate_element, .goog-te-banner-frame, .goog-te-gadget { display: none !important; }
 
+        /* Left Slide-out Menu Drawer */
+        .drawer-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(3px);
+            z-index: 200;
+        }
+
+        .drawer-backdrop.open {
+            display: block;
+        }
+
+        .left-menu-drawer {
+            position: fixed;
+            top: 0;
+            left: -360px;
+            width: min(350px, 88vw);
+            height: 100vh;
+            background: #00240E;
+            border-right: 1px solid var(--accent-gold);
+            box-shadow: 12px 0 35px rgba(0, 0, 0, 0.6);
+            z-index: 250;
+            padding: 24px 20px;
+            overflow-y: auto;
+            transition: left 0.3s ease;
+        }
+
+        .left-menu-drawer.open {
+            left: 0;
+        }
+
+        .drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 14px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .drawer-header h3 {
+            color: var(--accent-gold);
+            font-size: 1.25rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .close-drawer-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--pure-white);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-drawer-btn:hover {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
+        .drawer-category {
+            margin-bottom: 18px;
+        }
+
+        .drawer-category-title {
+            color: var(--accent-gold);
+            font-size: 0.95rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drawer-category-title a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .drawer-category-title a:hover {
+            text-decoration: underline;
+        }
+
+        .drawer-items {
+            list-style: none;
+            padding-left: 10px;
+        }
+
+        .drawer-items li {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.92);
+            padding: 5px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+        }
+
+        .drawer-items li:last-child {
+            border-bottom: none;
+        }
+
         .hero {
-            padding: 50px 25px 25px;
+            padding: 46px 25px 24px;
             text-align: center;
             max-width: 1000px;
             margin: 0 auto;
@@ -127,33 +265,7 @@
         .hero h2 { font-size: 2.6rem; font-weight: 800; margin-bottom: 12px; }
         .hero p { font-size: 1.08rem; color: rgba(255, 255, 255, 0.88); max-width: 720px; margin: 0 auto; line-height: 1.6; }
 
-        .container { max-width: 1100px; margin: 0 auto; padding: 20px 25px 60px; width: 100%; }
-
-        .menu-watermark-wrapper {
-            position: relative;
-            border-radius: 24px;
-            padding: 32px 24px;
-            background: rgba(0, 24, 9, 0.38);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            overflow: hidden;
-            margin-bottom: 35px;
-        }
-
-        .menu-watermark-wrapper::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: url("../watermark.logo.png") center center no-repeat;
-            background-size: min(460px, 78%);
-            opacity: 0.11;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        .menu-content {
-            position: relative;
-            z-index: 1;
-        }
+        .container { max-width: 1120px; margin: 0 auto; padding: 20px 25px 60px; width: 100%; }
 
         .section-heading {
             text-align: center;
@@ -161,7 +273,7 @@
         }
 
         .section-heading h3 {
-            font-size: 1.8rem;
+            font-size: 1.85rem;
             font-weight: 800;
             color: var(--accent-gold);
             display: inline-flex;
@@ -172,39 +284,45 @@
         .menu-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 24px;
+            gap: 22px;
+            margin-bottom: 35px;
         }
 
-        @media (min-width: 768px) {
+        @media (min-width: 640px) {
+            .menu-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1000px) {
             .menu-grid { grid-template-columns: repeat(3, 1fr); }
         }
 
         .gastro-card {
-            background: rgba(0, 0, 0, 0.32);
-            backdrop-filter: blur(10px);
+            background: rgba(0, 24, 9, 0.52);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
-            padding: 26px;
+            padding: 24px;
         }
 
         .category-title {
-            font-size: 1.2rem; font-weight: 800; color: var(--accent-gold);
-            text-transform: uppercase; margin-bottom: 16px; padding-bottom: 10px;
+            font-size: 1.15rem; font-weight: 800; color: var(--accent-gold);
+            text-transform: uppercase; margin-bottom: 14px; padding-bottom: 10px;
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
             display: flex; align-items: center; gap: 10px;
         }
 
         .service-list { list-style: none; }
         .service-list li {
-            font-size: 0.98rem; color: rgba(255, 255, 255, 0.94);
-            margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px;
+            font-size: 0.96rem; color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;
             font-weight: 500;
         }
         .service-list li i { color: var(--accent-gold); margin-top: 4px; }
 
         .contact-section {
             margin-top: 20px;
-            background: rgba(0, 0, 0, 0.32);
+            background: rgba(0, 24, 9, 0.58);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
             padding: 28px;
@@ -236,6 +354,86 @@
 </head>
 <body>
 
+    <div class="page-fixed-watermark" aria-hidden="true"></div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeMenuDrawer()"></div>
+
+    <aside class="left-menu-drawer" id="leftMenuDrawer" aria-label="Speisekarte Navigation">
+        <div class="drawer-header">
+            <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
+            <button class="close-drawer-btn" onclick="closeMenuDrawer()" aria-label="Menu schließen">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="drawer-category">
+            <div class="drawer-category-title">
+                <i class="fa-solid fa-bowl-rice"></i>
+                <a href="#cat-biryani" onclick="closeMenuDrawer()">Biryani</a>
+            </div>
+            <ul class="drawer-items">
+                <li>Chicken Biryani</li>
+            </ul>
+        </div>
+
+        <div class="drawer-category">
+            <div class="drawer-category-title">
+                <i class="fa-solid fa-burger"></i>
+                <a href="#cat-bun-kabab" onclick="closeMenuDrawer()">Bun Kabab</a>
+            </div>
+            <ul class="drawer-items">
+                <li>Chicken Shami Kabab</li>
+                <li>Chicken Shami Kabab with Egg</li>
+                <li>Beef Shami Kabab</li>
+                <li>Beef Shami Kabab with Egg</li>
+            </ul>
+        </div>
+
+        <div class="drawer-category">
+            <div class="drawer-category-title">
+                <i class="fa-solid fa-fire-burner"></i>
+                <a href="#cat-rolls" onclick="closeMenuDrawer()">Rolls</a>
+            </div>
+            <ul class="drawer-items">
+                <li>Chicken Tikka</li>
+                <li>Chicken Fajita</li>
+            </ul>
+        </div>
+
+        <div class="drawer-category">
+            <div class="drawer-category-title">
+                <i class="fa-solid fa-bread-slice"></i>
+                <a href="#cat-club-sandwich" onclick="closeMenuDrawer()">Club Sandwhich</a>
+            </div>
+            <ul class="drawer-items">
+                <li>Club Sandwhich</li>
+            </ul>
+        </div>
+
+        <div class="drawer-category">
+            <div class="drawer-category-title">
+                <i class="fa-solid fa-plate-wheat"></i>
+                <a href="#cat-appetizers" onclick="closeMenuDrawer()">Appetizers</a>
+            </div>
+            <ul class="drawer-items">
+                <li>Chicken Samosa</li>
+                <li>Chicken Roll</li>
+                <li>Potato Samosa</li>
+            </ul>
+        </div>
+
+        <div class="drawer-category">
+            <div class="drawer-category-title">
+                <i class="fa-solid fa-ice-cream"></i>
+                <a href="#cat-desert" onclick="closeMenuDrawer()">Desert</a>
+            </div>
+            <ul class="drawer-items">
+                <li>Kheer</li>
+                <li>Gulab Jamon</li>
+            </ul>
+        </div>
+    </aside>
+
     <header>
         <div class="brand-logo-container">
             <div class="brand-logo-img">
@@ -248,9 +446,9 @@
         </div>
 
         <div class="header-actions">
-            <a href="#menu" class="btn-nav">
-                <i class="fa-solid fa-book-open"></i> Menu
-            </a>
+            <button type="button" class="btn-nav menu-trigger" onclick="openMenuDrawer(event)">
+                <i class="fa-solid fa-bars"></i> Menu
+            </button>
             <a href="../index.html" class="btn-nav">
                 <i class="fa-solid fa-arrow-left"></i> MENAS Gruppe
             </a>
@@ -258,7 +456,7 @@
                 <i class="fa-solid fa-briefcase"></i> MENAS Dienstleistungen
             </a>
             <div class="lang-dropdown-container">
-                <button class="btn-nav" onclick="toggleLangMenu(event)">
+                <button type="button" class="btn-nav" onclick="toggleLangMenu(event)">
                     <i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i> Sprache <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
                 </button>
                 <div class="lang-menu" id="langMenu">
@@ -285,47 +483,73 @@
     </section>
 
     <main class="container">
-        <div id="menu" class="menu-watermark-wrapper">
-            <div class="menu-content">
-                <div class="section-heading">
-                    <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
+        <div id="menu" class="section-heading">
+            <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="gastro-card" id="cat-biryani">
+                <div class="category-title">
+                    <i class="fa-solid fa-bowl-rice"></i> Biryani
                 </div>
-
-                <div class="menu-grid">
-
-                    <div class="gastro-card">
-                        <div class="category-title">
-                            <i class="fa-solid fa-bowl-rice"></i> Biryani
-                        </div>
-                        <ul class="service-list">
-                            <li><i class="fa-solid fa-check"></i> Chicken Biryani</li>
-                        </ul>
-                    </div>
-
-                    <div class="gastro-card">
-                        <div class="category-title">
-                            <i class="fa-solid fa-fire-burner"></i> Roll
-                        </div>
-                        <ul class="service-list">
-                            <li><i class="fa-solid fa-check"></i> Chicken Tikka</li>
-                            <li><i class="fa-solid fa-check"></i> Chicken Fajita</li>
-                        </ul>
-                    </div>
-
-                    <div class="gastro-card">
-                        <div class="category-title">
-                            <i class="fa-solid fa-burger"></i> Bun Kabab
-                        </div>
-                        <ul class="service-list">
-                            <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab</li>
-                            <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab with Egg</li>
-                            <li><i class="fa-solid fa-check"></i> Beef Shami Kabab</li>
-                            <li><i class="fa-solid fa-check"></i> Beef Shami Kabab with Egg</li>
-                        </ul>
-                    </div>
-
-                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Chicken Biryani</li>
+                </ul>
             </div>
+
+            <div class="gastro-card" id="cat-bun-kabab">
+                <div class="category-title">
+                    <i class="fa-solid fa-burger"></i> Bun Kabab
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab</li>
+                    <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab with Egg</li>
+                    <li><i class="fa-solid fa-check"></i> Beef Shami Kabab</li>
+                    <li><i class="fa-solid fa-check"></i> Beef Shami Kabab with Egg</li>
+                </ul>
+            </div>
+
+            <div class="gastro-card" id="cat-rolls">
+                <div class="category-title">
+                    <i class="fa-solid fa-fire-burner"></i> Rolls
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Chicken Tikka</li>
+                    <li><i class="fa-solid fa-check"></i> Chicken Fajita</li>
+                </ul>
+            </div>
+
+            <div class="gastro-card" id="cat-club-sandwich">
+                <div class="category-title">
+                    <i class="fa-solid fa-bread-slice"></i> Club Sandwhich
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Club Sandwhich</li>
+                </ul>
+            </div>
+
+            <div class="gastro-card" id="cat-appetizers">
+                <div class="category-title">
+                    <i class="fa-solid fa-plate-wheat"></i> Appetizers
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Chicken Samosa</li>
+                    <li><i class="fa-solid fa-check"></i> Chicken Roll</li>
+                    <li><i class="fa-solid fa-check"></i> Potato Samosa</li>
+                </ul>
+            </div>
+
+            <div class="gastro-card" id="cat-desert">
+                <div class="category-title">
+                    <i class="fa-solid fa-ice-cream"></i> Desert
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Kheer</li>
+                    <li><i class="fa-solid fa-check"></i> Gulab Jamon</li>
+                </ul>
+            </div>
+
         </div>
 
         <div class="contact-section">
@@ -348,6 +572,23 @@
     </footer>
 
     <script type="text/javascript">
+        function openMenuDrawer(event) {
+            if (event) event.stopPropagation();
+            document.getElementById('leftMenuDrawer').classList.add('open');
+            document.getElementById('drawerBackdrop').classList.add('open');
+        }
+
+        function closeMenuDrawer() {
+            document.getElementById('leftMenuDrawer').classList.remove('open');
+            document.getElementById('drawerBackdrop').classList.remove('open');
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeMenuDrawer();
+            }
+        });
+
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
                 pageLanguage: 'de',
