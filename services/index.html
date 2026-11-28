@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MENAS Dienstleistungen | IT, Sicherheit & Gebäudeservice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --logo-blue: #0b2c5d;
+            --logo-blue-dark: #061836;
+            --accent-gold: #D4AF37;
+            --pure-white: #FFFFFF;
+            --text-dark: #061836;
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #061836 0%, #0b2c5d 60%, #041024 100%);
+            color: var(--pure-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 18px 30px;
+            background: rgba(6, 24, 54, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand-logo-container { display: flex; align-items: center; gap: 14px; }
+
+        .brand-logo-img {
+            width: 52px; height: 52px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14); padding: 4px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.35); overflow: hidden;
+        }
+
+        .brand-logo-img img { width: 100%; height: 100%; object-fit: contain; }
+        .brand-text h1 { font-size: 1.35rem; font-weight: 800; }
+        .brand-text span { font-size: 0.78rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--pure-white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-nav:hover { background: var(--accent-gold); color: var(--text-dark); border-color: var(--accent-gold); }
+
+        .lang-dropdown-container { position: relative; }
+        .lang-menu {
+            display: none; position: absolute; right: 0; top: 44px;
+            background: #061836; border: 1px solid var(--accent-gold);
+            border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            overflow: hidden; z-index: 1000; min-width: 145px;
+        }
+        .lang-menu.show { display: block; }
+        .lang-option { padding: 10px 14px; color: #fff; font-size: 0.88rem; cursor: pointer; display: block; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .lang-option:hover { background: var(--accent-gold); color: var(--text-dark); }
+        #google_translate_element, .goog-te-banner-frame, .goog-te-gadget { display: none !important; }
+        body { top: 0 !important; }
+
+        .hero {
+            padding: 50px 25px 30px;
+            text-align: center;
+            max-width: 1050px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block; background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold); border: 1px solid var(--accent-gold);
+            padding: 6px 16px; border-radius: 30px; font-size: 0.82rem; font-weight: 700;
+            margin-bottom: 16px; text-transform: uppercase;
+        }
+
+        .hero h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 12px; }
+        .hero p { font-size: 1.05rem; color: rgba(255, 255, 255, 0.85); max-width: 720px; margin: 0 auto; line-height: 1.6; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px 25px 60px; width: 100%; }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 26px;
+        }
+
+        .service-card.full-width { grid-column: 1 / -1; }
+
+        .category-title {
+            font-size: 1.15rem; font-weight: 700; color: var(--accent-gold);
+            text-transform: uppercase; margin-bottom: 16px; padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .service-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .service-gallery img {
+            width: 100%;
+            height: 135px;
+            object-fit: contain;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .service-list { list-style: none; }
+        .service-list li {
+            font-size: 0.95rem; color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;
+        }
+        .service-list li i { color: var(--accent-gold); margin-top: 4px; }
+
+        .contact-section {
+            margin-top: 35px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-info h3 { color: var(--accent-gold); margin-bottom: 12px; font-size: 1.25rem; }
+        .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.95rem; }
+        .contact-item a { color: #fff; text-decoration: none; }
+
+        .social-icons { display: flex; gap: 12px; margin-top: 12px; }
+        .social-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            color: #fff; background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.22); text-decoration: none; transition: 0.3s;
+        }
+        .social-btn:hover { background: var(--accent-gold); color: var(--text-dark); }
+
+        .cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-cta {
+            padding: 13px 22px; border-radius: 10px; font-weight: 700;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem;
+        }
+        .btn-whatsapp { background: #25D366; color: #fff; }
+        .btn-call { background: var(--accent-gold); color: var(--text-dark); }
+
+        footer {
+            margin-top: auto; padding: 22px; background: rgba(4, 16, 36, 0.9);
+            border-top: 1px solid rgba(255,255,255,0.1); text-align: center;
+            font-size: 0.85rem; color: rgba(255,255,255,0.7);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-logo-container">
+            <div class="brand-logo-img">
+                <img src="../service.PNG" alt="MENAS Dienstleistungen">
+            </div>
+            <div class="brand-text">
+                <h1>MENAS Dienstleistungen</h1>
+                <span>Ein Unternehmen der MENAS Gruppe</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="../index.html" class="btn-nav">
+                <i class="fa-solid fa-arrow-left"></i> MENAS Gruppe
+            </a>
+            <a href="../gastronomy/index.html" class="btn-nav">
+                <i class="fa-solid fa-utensils"></i> MENA's Gastronomy
+            </a>
+            <div class="lang-dropdown-container">
+                <button class="btn-nav" onclick="toggleLangMenu(event)">
+                    <i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i> Sprache
+                </button>
+                <div class="lang-menu" id="langMenu">
+                    <a class="lang-option" onclick="changeLanguage('de')">🇩🇪 Deutsch</a>
+                    <a class="lang-option" onclick="changeLanguage('en')">🇬🇧 English</a>
+                    <a class="lang-option" onclick="changeLanguage('ur')">🇵🇰 اردو</a>
+                    <a class="lang-option" onclick="changeLanguage('tr')">🇹🇷 Türkçe</a>
+                    <a class="lang-option" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
+                </div>
+            </div>
+            <div id="google_translate_element"></div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="hero-badge"><i class="fa-solid fa-briefcase"></i> Professionelle Dienstleistungen</span>
+        <h2>Zuverlässige Lösungen für Ihr Unternehmen & Zuhause</h2>
+        <p>Ihr kompetenter Partner in Rinteln und ganz Deutschland für IT-Netzwerkdienste, Videoüberwachung, Web- & Onlinehandel sowie Gebäudeservice.</p>
+    </section>
+
+    <main class="container">
+        <div class="services-grid">
+
+            <!-- IT-Netzwerkdienste -->
+            <div class="service-card">
+                <div class="category-title">
+                    <i class="fa-solid fa-server"></i> IT-Netzwerkdienste
+                </div>
+                <div class="service-gallery">
+                    <img src="../network.PNG" alt="Netzwerk">
+                    <img src="../cabling.PNG" alt="Verkabelung">
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Netzwerkdesign und -planung</li>
+                    <li><i class="fa-solid fa-check"></i> Hardwareinstallation und -konfiguration</li>
+                    <li><i class="fa-solid fa-check"></i> Verkabelung und Infrastruktur</li>
+                    <li><i class="fa-solid fa-check"></i> Netzwerksicherheit</li>
+                    <li><i class="fa-solid fa-check"></i> Fehlerbehebung und Wartung</li>
+                </ul>
+            </div>
+
+            <!-- Videoüberwachung -->
+            <div class="service-card">
+                <div class="category-title">
+                    <i class="fa-solid fa-video"></i> Videoüberwachung
+                </div>
+                <div class="service-gallery">
+                    <img src="../cctv.PNG" alt="Videoüberwachung">
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> IP-Kameras und Videoüberwachung</li>
+                    <li><i class="fa-solid fa-check"></i> DSGVO-konforme Einrichtung</li>
+                    <li><i class="fa-solid fa-check"></i> Fernzugriff & Sicherheitsberatung</li>
+                </ul>
+            </div>
+
+            <!-- Geschäftsunterstützung & Allgemeine Dienstleistungen -->
+            <div class="service-card full-width">
+                <div class="category-title">
+                    <i class="fa-solid fa-toolbox"></i> Geschäftsunterstützung & Allgemeine Dienstleistungen
+                </div>
+                <div class="service-gallery">
+                    <img src="../website.PNG" alt="Website und Marketing">
+                    <img src="../online.PNG" alt="Onlinehandel">
+                    <img src="../cleaning.PNG" alt="Gebäudereinigung und Service">
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;">
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Social-Media-Marketing (Strategie und Management)</li>
+                        <li><i class="fa-solid fa-check"></i> Website-Erstellung (Design und Entwicklung)</li>
+                        <li><i class="fa-solid fa-check"></i> Onlinehandel / E-Commerce-Lösungen</li>
+                        <li><i class="fa-solid fa-check"></i> Gebäudeservice und Immobilienwartung</li>
+                    </ul>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Möbelmontage und -aufbau</li>
+                        <li><i class="fa-solid fa-check"></i> Umzugshilfe und Unterstützung</li>
+                        <li><i class="fa-solid fa-check"></i> Gewerbliche und private Gebäudereinigung</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Kontakt Bereich -->
+        <div class="contact-section">
+            <div class="contact-info">
+                <h3><i class="fa-solid fa-location-dot"></i> Kontakt & Standort</h3>
+                <div class="contact-item"><i class="fa-solid fa-map-pin" style="color: var(--accent-gold);"></i> Danziger Straße 21, 31737 Rinteln, Germany</div>
+                <div class="contact-item"><i class="fa-solid fa-envelope" style="color: var(--accent-gold);"></i> <a href="mailto:menasgruppe@outlook.com">menasgruppe@outlook.com</a></div>
+                <div class="contact-item"><i class="fa-solid fa-phone" style="color: var(--accent-gold);"></i> <a href="tel:+4915168684746">+49 151 68684746</a></div>
+                <div class="social-icons">
+                    <a href="https://www.tiktok.com/@menas.gruppe" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/menasgruppe/" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://wa.me/4915168684746" target="_blank" class="btn-cta btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Anfrage</a>
+                <a href="tel:+4915168684746" class="btn-cta btn-call"><i class="fa-solid fa-phone"></i> Jetzt Anrufen</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>MENAS Dienstleistungen</strong> — Teil der MENAS Gruppe. Alle Rechte vorbehalten.</p>
+    </footer>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({ pageLanguage: 'de', includedLanguages: 'de,en,ur,tr,ar', autoDisplay: false }, 'google_translate_element');
+        }
+        function toggleLangMenu(event) { event.stopPropagation(); document.getElementById('langMenu').classList.toggle('show'); }
+        function changeLanguage(langCode) {
+            var selectField = document.querySelector('.goog-te-combo');
+            if (selectField) { selectField.value = langCode; selectField.dispatchEvent(new Event('change')); }
+            document.getElementById('langMenu').classList.remove('show');
+        }
+        window.onclick = function(event) {
+            if (!event.target.closest('.lang-dropdown-container')) { document.getElementById('langMenu').classList.remove('show'); }
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
