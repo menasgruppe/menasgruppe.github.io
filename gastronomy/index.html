@@ -129,6 +129,32 @@
 
         .container { max-width: 1100px; margin: 0 auto; padding: 20px 25px 60px; width: 100%; }
 
+        .menu-watermark-wrapper {
+            position: relative;
+            border-radius: 24px;
+            padding: 32px 24px;
+            background: rgba(0, 24, 9, 0.38);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            overflow: hidden;
+            margin-bottom: 35px;
+        }
+
+        .menu-watermark-wrapper::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("../watermark.logo.png") center center no-repeat;
+            background-size: min(460px, 78%);
+            opacity: 0.11;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .menu-content {
+            position: relative;
+            z-index: 1;
+        }
+
         .section-heading {
             text-align: center;
             margin-bottom: 24px;
@@ -147,7 +173,6 @@
             display: grid;
             grid-template-columns: 1fr;
             gap: 24px;
-            margin-bottom: 35px;
         }
 
         @media (min-width: 768px) {
@@ -155,8 +180,8 @@
         }
 
         .gastro-card {
-            background: rgba(0, 0, 0, 0.25);
-            backdrop-filter: blur(14px);
+            background: rgba(0, 0, 0, 0.32);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
             padding: 26px;
@@ -260,43 +285,47 @@
     </section>
 
     <main class="container">
-        <div id="menu" class="section-heading">
-            <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
-        </div>
-
-        <div class="menu-grid">
-
-            <div class="gastro-card">
-                <div class="category-title">
-                    <i class="fa-solid fa-bowl-rice"></i> Biryani
+        <div id="menu" class="menu-watermark-wrapper">
+            <div class="menu-content">
+                <div class="section-heading">
+                    <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
                 </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Chicken Biryani</li>
-                </ul>
-            </div>
 
-            <div class="gastro-card">
-                <div class="category-title">
-                    <i class="fa-solid fa-fire-burner"></i> Roll
+                <div class="menu-grid">
+
+                    <div class="gastro-card">
+                        <div class="category-title">
+                            <i class="fa-solid fa-bowl-rice"></i> Biryani
+                        </div>
+                        <ul class="service-list">
+                            <li><i class="fa-solid fa-check"></i> Chicken Biryani</li>
+                        </ul>
+                    </div>
+
+                    <div class="gastro-card">
+                        <div class="category-title">
+                            <i class="fa-solid fa-fire-burner"></i> Roll
+                        </div>
+                        <ul class="service-list">
+                            <li><i class="fa-solid fa-check"></i> Chicken Tikka</li>
+                            <li><i class="fa-solid fa-check"></i> Chicken Fajita</li>
+                        </ul>
+                    </div>
+
+                    <div class="gastro-card">
+                        <div class="category-title">
+                            <i class="fa-solid fa-burger"></i> Bun Kabab
+                        </div>
+                        <ul class="service-list">
+                            <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab</li>
+                            <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab with Egg</li>
+                            <li><i class="fa-solid fa-check"></i> Beef Shami Kabab</li>
+                            <li><i class="fa-solid fa-check"></i> Beef Shami Kabab with Egg</li>
+                        </ul>
+                    </div>
+
                 </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Chicken Tikka</li>
-                    <li><i class="fa-solid fa-check"></i> Chicken Fajita</li>
-                </ul>
             </div>
-
-            <div class="gastro-card">
-                <div class="category-title">
-                    <i class="fa-solid fa-burger"></i> Bun Kabab
-                </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab</li>
-                    <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab with Egg</li>
-                    <li><i class="fa-solid fa-check"></i> Beef Shami Kabab</li>
-                    <li><i class="fa-solid fa-check"></i> Beef Shami Kabab with Egg</li>
-                </ul>
-            </div>
-
         </div>
 
         <div class="contact-section">
