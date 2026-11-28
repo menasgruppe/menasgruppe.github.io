@@ -27,6 +27,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            top: 0 !important;
         }
 
         header {
@@ -77,18 +78,17 @@
 
         .btn-nav:hover { background: var(--accent-gold); color: var(--text-dark); border-color: var(--accent-gold); }
 
-        .lang-dropdown-container { position: relative; }
+        .lang-dropdown-container { position: relative; display: inline-block; }
         .lang-menu {
             display: none; position: absolute; right: 0; top: 44px;
             background: #061836; border: 1px solid var(--accent-gold);
             border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            overflow: hidden; z-index: 1000; min-width: 145px;
+            overflow: hidden; z-index: 1000; min-width: 155px;
         }
         .lang-menu.show { display: block; }
-        .lang-option { padding: 10px 14px; color: #fff; font-size: 0.88rem; cursor: pointer; display: block; border-bottom: 1px solid rgba(255,255,255,0.06); }
+        .lang-option { padding: 10px 14px; color: #fff; font-size: 0.88rem; cursor: pointer; display: block; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
         .lang-option:hover { background: var(--accent-gold); color: var(--text-dark); }
         #google_translate_element, .goog-te-banner-frame, .goog-te-gadget { display: none !important; }
-        body { top: 0 !important; }
 
         .hero {
             padding: 50px 25px 30px;
@@ -219,11 +219,11 @@
                 <i class="fa-solid fa-arrow-left"></i> MENAS Gruppe
             </a>
             <a href="../gastronomy/index.html" class="btn-nav">
-                <i class="fa-solid fa-utensils"></i> MENA's Gastronomy
+                <i class="fa-solid fa-utensils"></i> Karachi Street Food
             </a>
             <div class="lang-dropdown-container">
                 <button class="btn-nav" onclick="toggleLangMenu(event)">
-                    <i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i> Sprache
+                    <i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i> Sprache <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem;"></i>
                 </button>
                 <div class="lang-menu" id="langMenu">
                     <a class="lang-option" onclick="changeLanguage('de')">🇩🇪 Deutsch</a>
@@ -231,6 +231,8 @@
                     <a class="lang-option" onclick="changeLanguage('ur')">🇵🇰 اردو</a>
                     <a class="lang-option" onclick="changeLanguage('tr')">🇹🇷 Türkçe</a>
                     <a class="lang-option" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
+                    <a class="lang-option" onclick="changeLanguage('fr')">🇫🇷 Français</a>
+                    <a class="lang-option" onclick="changeLanguage('es')">🇪🇸 Español</a>
                 </div>
             </div>
             <div id="google_translate_element"></div>
@@ -332,16 +334,45 @@
 
     <script type="text/javascript">
         function googleTranslateElementInit() {
-            new google.translate.TranslateElement({ pageLanguage: 'de', includedLanguages: 'de,en,ur,tr,ar', autoDisplay: false }, 'google_translate_element');
+            new google.translate.TranslateElement({
+                pageLanguage: 'de',
+                includedLanguages: 'de,en,ur,tr,ar,fr,es',
+                autoDisplay: false
+            }, 'google_translate_element');
         }
-        function toggleLangMenu(event) { event.stopPropagation(); document.getElementById('langMenu').classList.toggle('show'); }
+        function toggleLangMenu(event) {
+            event.stopPropagation();
+            document.getElementById('langMenu').classList.toggle('show');
+        }
+        function setGoogleTranslateCookie(langCode) {
+            var domain = window.location.hostname;
+            document.cookie = "googtrans=/de/" + langCode + "; path=/";
+            if (domain && domain.indexOf('.') !== -1) {
+                document.cookie = "googtrans=/de/" + langCode + "; domain=." + domain + "; path=/";
+            }
+        }
         function changeLanguage(langCode) {
+            setGoogleTranslateCookie(langCode);
             var selectField = document.querySelector('.goog-te-combo');
-            if (selectField) { selectField.value = langCode; selectField.dispatchEvent(new Event('change')); }
+            if (selectField) {
+                selectField.value = langCode;
+                selectField.dispatchEvent(new Event('change'));
+            }
             document.getElementById('langMenu').classList.remove('show');
+            setTimeout(function() {
+                var combo = document.querySelector('.goog-te-combo');
+                if (!combo || combo.value !== langCode) {
+                    window.location.reload();
+                }
+            }, 250);
         }
         window.onclick = function(event) {
-            if (!event.target.closest('.lang-dropdown-container')) { document.getElementById('langMenu').classList.remove('show'); }
+            if (!event.target.closest('.lang-dropdown-container')) {
+                var menu = document.getElementById('langMenu');
+                if (menu && menu.classList.contains('show')) {
+                    menu.classList.remove('show');
+                }
+            }
         }
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
