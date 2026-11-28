@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karachi Street Food | MENA's Gastronomy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gastro-green: #00401A;
+            --gastro-green-dark: #00240E;
+            --accent-gold: #D4AF37;
+            --pure-white: #FFFFFF;
+            --text-dark: #00240E;
+            --glass-border: rgba(212, 175, 55, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, #00240E 0%, #00401A 60%, #001809 100%);
+            color: var(--pure-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            padding: 18px 30px;
+            background: rgba(0, 36, 14, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand-logo-container { display: flex; align-items: center; gap: 14px; }
+
+        .brand-logo-img {
+            width: 54px; height: 54px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14); padding: 4px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.45); overflow: hidden;
+        }
+
+        .brand-logo-img img { width: 100%; height: 100%; object-fit: contain; }
+        .brand-text h1 { font-size: 1.35rem; font-weight: 800; }
+        .brand-text span { font-size: 0.78rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+
+        .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+        .btn-nav {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--pure-white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-nav:hover { background: var(--accent-gold); color: var(--text-dark); border-color: var(--accent-gold); }
+
+        .hero {
+            padding: 55px 25px 30px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block; background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold); border: 1px solid var(--accent-gold);
+            padding: 6px 16px; border-radius: 30px; font-size: 0.82rem; font-weight: 700;
+            margin-bottom: 16px; text-transform: uppercase;
+        }
+
+        .hero h2 { font-size: 2.6rem; font-weight: 800; margin-bottom: 12px; }
+        .hero p { font-size: 1.08rem; color: rgba(255, 255, 255, 0.88); max-width: 720px; margin: 0 auto; line-height: 1.6; }
+
+        .container { max-width: 1050px; margin: 0 auto; padding: 20px 25px 60px; width: 100%; }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .gastro-card {
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .category-title {
+            font-size: 1.15rem; font-weight: 700; color: var(--accent-gold);
+            text-transform: uppercase; margin-bottom: 16px; padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .service-list { list-style: none; }
+        .service-list li {
+            font-size: 0.96rem; color: rgba(255, 255, 255, 0.92);
+            margin-bottom: 11px; display: flex; align-items: flex-start; gap: 10px;
+        }
+        .service-list li i { color: var(--accent-gold); margin-top: 4px; }
+
+        .contact-section {
+            margin-top: 35px;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contact-info h3 { color: var(--accent-gold); margin-bottom: 12px; font-size: 1.25rem; }
+        .contact-item { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.95rem; }
+        .contact-item a { color: #fff; text-decoration: none; }
+
+        .cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn-cta {
+            padding: 13px 22px; border-radius: 10px; font-weight: 700;
+            text-decoration: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.95rem;
+        }
+        .btn-whatsapp { background: #25D366; color: #fff; }
+        .btn-call { background: var(--accent-gold); color: var(--text-dark); }
+
+        footer {
+            margin-top: auto; padding: 22px; background: rgba(0, 24, 9, 0.92);
+            border-top: 1px solid rgba(212, 175, 55, 0.25); text-align: center;
+            font-size: 0.85rem; color: rgba(255,255,255,0.75);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-logo-container">
+            <div class="brand-logo-img">
+                <img src="../gast.jfif" alt="Karachi Street Food — MENA's Gastronomy">
+            </div>
+            <div class="brand-text">
+                <h1>Karachi Street Food</h1>
+                <span>MENA's Gastronomy — MENAS Gruppe</span>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <a href="../index.html" class="btn-nav">
+                <i class="fa-solid fa-arrow-left"></i> MENAS Gruppe
+            </a>
+            <a href="../services/index.html" class="btn-nav">
+                <i class="fa-solid fa-briefcase"></i> MENAS Dienstleistungen
+            </a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="hero-badge"><i class="fa-solid fa-utensils"></i> MENA's Gastronomy — Authentic Pakistani Street Food</span>
+        <h2>Karachi Street Food</h2>
+        <p>Authentische Spezialitäten, traditionelle Gewürze und frische Street-Food-Klassiker aus Karachis kulinarischer Welt — zubereitet von MENA's Gastronomy.</p>
+    </section>
+
+    <main class="container">
+        <div class="menu-grid">
+
+            <div class="gastro-card">
+                <div class="category-title">
+                    <i class="fa-solid fa-fire"></i> Karachi Street Food Spezialitäten
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Traditionelle Biryani & Karahi Spezialitäten</li>
+                    <li><i class="fa-solid fa-check"></i> Authentische Pakistani Street Food Snacks</li>
+                    <li><i class="fa-solid fa-check"></i> Hausgemachte Gewürzmischungen & Chutneys</li>
+                    <li><i class="fa-solid fa-check"></i> Frische Zubereitung mit hochwertigen Zutaten</li>
+                </ul>
+            </div>
+
+            <div class="gastro-card">
+                <div class="category-title">
+                    <i class="fa-solid fa-champagne-glasses"></i> Catering & Vorbestellung
+                </div>
+                <ul class="service-list">
+                    <li><i class="fa-solid fa-check"></i> Catering für Feiern, Feste & Firmen-Events</li>
+                    <li><i class="fa-solid fa-check"></i> Vorbestellung & Abholung in Rinteln</li>
+                    <li><i class="fa-solid fa-check"></i> Individuelle Menüs auf Anfrage</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="contact-section">
+            <div class="contact-info">
+                <h3><i class="fa-solid fa-location-dot"></i> Standort & Kontakt</h3>
+                <div class="contact-item"><i class="fa-solid fa-map-pin" style="color: var(--accent-gold);"></i> Danziger Straße 21, 31737 Rinteln, Germany</div>
+                <div class="contact-item"><i class="fa-solid fa-envelope" style="color: var(--accent-gold);"></i> <a href="mailto:menasgruppe@outlook.com">menasgruppe@outlook.com</a></div>
+                <div class="contact-item"><i class="fa-solid fa-phone" style="color: var(--accent-gold);"></i> <a href="tel:+4915168684746">+49 151 68684746</a></div>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="https://wa.me/4915168684746" target="_blank" class="btn-cta btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> WhatsApp Anfrage</a>
+                <a href="tel:+4915168684746" class="btn-cta btn-call"><i class="fa-solid fa-phone"></i> Anrufen</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <strong>Karachi Street Food (MENA's Gastronomy)</strong> — Teil der MENAS Gruppe. Alle Rechte vorbehalten.</p>
+    </footer>
+</body>
+</html>
