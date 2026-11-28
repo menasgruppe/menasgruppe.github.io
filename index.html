@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MENAS Gruppe | Group of Companies</title>
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
@@ -14,9 +12,6 @@
         :root {
             --logo-blue: #0b2c5d;
             --logo-blue-dark: #061836;
-            --logo-blue-light: #13448c;
-            --gastro-green: #00401A;
-            --gastro-green-dark: #002810;
             --accent-gold: #D4AF37;
             --pure-white: #FFFFFF;
             --text-dark: #061836;
@@ -24,281 +19,82 @@
             --glass-border: rgba(255, 255, 255, 0.18);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
 
         body {
             background-color: var(--logo-blue-dark);
             color: var(--pure-white);
             min-height: 100vh;
             display: flex;
-            position: relative;
             overflow-x: hidden;
         }
 
-        /* Left Stripe Accent */
         .flag-stripe-left {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 14px;
-            height: 100%;
-            background-color: var(--pure-white);
-            z-index: 1000;
-            box-shadow: 2px 0 15px rgba(0, 0, 0, 0.3);
+            position: fixed; top: 0; left: 0; width: 14px; height: 100%;
+            background-color: var(--pure-white); z-index: 1000;
         }
 
-        @media (min-width: 768px) {
-            .flag-stripe-left {
-                width: 28px;
-            }
-        }
+        @media (min-width: 768px) { .flag-stripe-left { width: 28px; } }
 
         .page-wrapper {
-            flex: 1;
-            margin-left: 14px;
-            display: flex;
-            flex-direction: column;
+            flex: 1; margin-left: 14px; display: flex; flex-direction: column;
             min-height: 100vh;
             background: linear-gradient(135deg, #061836 0%, #0b2c5d 60%, #041024 100%);
         }
 
-        @media (min-width: 768px) {
-            .page-wrapper {
-                margin-left: 28px;
-            }
-        }
+        @media (min-width: 768px) { .page-wrapper { margin-left: 28px; } }
 
         header {
-            padding: 20px 30px;
-            background: rgba(6, 24, 54, 0.78);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--glass-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            flex-wrap: wrap;
-            gap: 15px;
+            padding: 20px 30px; background: rgba(6, 24, 54, 0.78);
+            backdrop-filter: blur(12px); border-bottom: 1px solid var(--glass-border);
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100; flex-wrap: wrap; gap: 15px;
         }
 
-        .brand-logo-container {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
+        .brand-logo-container { display: flex; align-items: center; gap: 15px; }
 
         .brand-logo-img {
-            width: 54px;
-            height: 54px;
-            object-fit: contain;
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.14);
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            overflow: hidden;
+            width: 54px; height: 54px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.14); padding: 4px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.35); overflow: hidden;
         }
 
-        .brand-logo-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            image-rendering: -webkit-optimize-contrast;
-        }
+        .brand-logo-img img { width: 100%; height: 100%; object-fit: contain; }
+        .brand-text h1 { font-size: 1.4rem; font-weight: 800; }
+        .brand-text span { font-size: 0.8rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
 
-        .brand-text h1 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--pure-white);
-            letter-spacing: -0.5px;
-        }
-
-        .brand-text span {
-            font-size: 0.8rem;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-weight: 600;
-        }
-
-        .header-right {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        /* Custom Dropdown for Language Menu */
-        .lang-dropdown-container {
-            position: relative;
-            display: inline-block;
-        }
-
-        .lang-toggle-btn {
-            background: rgba(255, 255, 255, 0.1);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: var(--pure-white);
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: 0.3s;
-        }
-
-        .lang-toggle-btn:hover {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-            border-color: var(--accent-gold);
-        }
-
-        .lang-toggle-btn i.fa-globe {
-            color: var(--accent-gold);
-            font-size: 1.1rem;
-        }
-
-        .lang-toggle-btn:hover i.fa-globe {
-            color: var(--text-dark);
-        }
-
-        .lang-menu {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: 45px;
-            background: #061836;
-            border: 1px solid var(--accent-gold);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            overflow: hidden;
-            z-index: 1000;
-            min-width: 150px;
-        }
-
-        .lang-menu.show {
-            display: block;
-        }
-
-        .lang-option {
-            padding: 10px 15px;
-            color: #fff;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: block;
-            text-decoration: none;
-            transition: 0.2s;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .lang-option:hover {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-        }
-
-        /* Hide Google default banner & elements completely */
-        #google_translate_element {
-            display: none;
-        }
-        .goog-te-banner-frame, .goog-te-gadget {
-            display: none !important;
-        }
-        body {
-            top: 0 !important;
-        }
-
-        .header-contacts {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
+        .header-contacts { display: flex; gap: 10px; align-items: center; }
 
         .header-contact-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.85rem;
-            color: var(--pure-white);
-            text-decoration: none;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 8px 14px;
-            border-radius: 20px;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex; align-items: center; gap: 8px; font-size: 0.85rem;
+            color: var(--pure-white); text-decoration: none;
+            background: rgba(255, 255, 255, 0.1); padding: 8px 14px;
+            border-radius: 20px; transition: 0.3s; border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .header-contact-item:hover {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-        }
+        .header-contact-item:hover { background: var(--accent-gold); color: var(--text-dark); }
 
-        @media (max-width: 992px) {
-            .header-contacts {
-                display: none;
-            }
-        }
+        @media (max-width: 992px) { .header-contacts { display: none; } }
 
-        /* Hero Section */
-        .hero {
-            padding: 50px 30px 30px 30px;
-            text-align: center;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
+        .hero { padding: 55px 30px 30px; text-align: center; max-width: 1100px; margin: 0 auto; }
 
         .hero-badge {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.15);
-            color: var(--accent-gold);
-            border: 1px solid var(--accent-gold);
-            padding: 6px 16px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-transform: uppercase;
+            display: inline-block; background: rgba(212, 175, 55, 0.15);
+            color: var(--accent-gold); border: 1px solid var(--accent-gold);
+            padding: 6px 16px; border-radius: 30px; font-size: 0.85rem;
+            font-weight: 700; margin-bottom: 20px; text-transform: uppercase;
         }
 
-        .hero h2 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            letter-spacing: -0.5px;
-        }
-
-        .hero p {
-            font-size: 1.1rem;
-            color: rgba(255, 255, 255, 0.85);
-            max-width: 700px;
-            margin: 0 auto;
-        }
+        .hero h2 { font-size: 2.8rem; font-weight: 800; margin-bottom: 15px; }
+        .hero p { font-size: 1.1rem; color: rgba(255, 255, 255, 0.85); max-width: 700px; margin: 0 auto; }
 
         .divisions-grid {
-            padding: 20px 30px 60px 30px;
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
-            width: 100%;
+            padding: 25px 30px 65px; max-width: 1100px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr; gap: 30px; width: 100%;
         }
 
-        @media (min-width: 768px) {
-            .divisions-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
+        @media (min-width: 768px) { .divisions-grid { grid-template-columns: 1fr 1fr; } }
 
         .card {
             background: var(--glass-bg);
@@ -307,334 +103,53 @@
             border-radius: 20px;
             padding: 35px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            position: relative;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             transition: transform 0.3s ease, border-color 0.3s ease;
-            cursor: pointer;
+            text-decoration: none;
+            color: var(--pure-white);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-gold);
-        }
+        .card:hover { transform: translateY(-6px); border-color: var(--accent-gold); }
 
-        /* Green Card for MENA's Gastronomy */
         .card.gastronomy-card {
             background: linear-gradient(135deg, rgba(0, 40, 16, 0.92) 0%, rgba(0, 64, 26, 0.92) 100%);
             border: 1px solid rgba(212, 175, 55, 0.35);
         }
 
-        .card-header {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-bottom: 20px;
-        }
+        .card-header { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; }
 
         .card-logo {
-            width: 65px;
-            height: 65px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-            flex-shrink: 0;
-            border: 1px solid rgba(255,255,255,0.2);
-            overflow: hidden;
+            width: 68px; height: 68px; background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px; display: flex; align-items: center; justify-content: center;
+            padding: 6px; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.2); overflow: hidden;
         }
 
-        .card-logo img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            image-rendering: -webkit-optimize-contrast;
-        }
+        .card-logo img { width: 100%; height: 100%; object-fit: contain; }
+        .card-title-group h3 { font-size: 1.5rem; font-weight: 700; }
 
-        .card-title-group h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--pure-white);
-        }
-
-        .card-description {
-            color: rgba(255, 255, 255, 0.85);
-            line-height: 1.6;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
+        .card-description { color: rgba(255, 255, 255, 0.85); line-height: 1.6; margin-bottom: 25px; font-size: 0.95rem; }
 
         .card-link {
-            color: var(--accent-gold);
-            font-weight: 700;
-            font-size: 0.95rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            margin-top: auto;
-        }
-
-        /* Modal Overlay */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(8px);
-            z-index: 2000;
-            display: none;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: linear-gradient(135deg, #061836 0%, #0b2c5d 100%);
-            border: 1px solid var(--accent-gold);
-            border-radius: 20px;
-            max-width: 900px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 35px;
-            position: relative;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
-        }
-
-        /* Green Theme Inside Gastronomy / Karachi Street Food Modal */
-        .modal-content.gastronomy-green {
-            background: linear-gradient(135deg, #002810 0%, #00401A 100%);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: rgba(255, 255, 255, 0.1);
-            border: none;
-            color: var(--pure-white);
-            font-size: 1.2rem;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.2s;
-        }
-
-        .modal-close:hover {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-        }
-
-        .modal-intro {
-            margin-bottom: 25px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .modal-intro p {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.95rem;
-            margin-top: 8px;
-            line-height: 1.5;
-        }
-
-        .services-grid-popup {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @media (min-width: 600px) {
-            .services-grid-popup {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .service-category {
-            background: rgba(0, 0, 0, 0.25);
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .service-category.full-width {
-            grid-column: 1 / -1;
-        }
-
-        .category-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .service-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .service-gallery img {
-            width: 100%;
-            height: 130px;
-            object-fit: contain;
-            padding: 8px;
-            border-radius: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            background: rgba(255, 255, 255, 0.94);
-            image-rendering: -webkit-optimize-contrast;
-        }
-
-        .service-list {
-            list-style: none;
-        }
-
-        .service-list li {
-            font-size: 0.92rem;
-            color: rgba(255, 255, 255, 0.9);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: flex-start;
-            gap: 8px;
-        }
-
-        .service-list li i {
-            color: var(--accent-gold);
-            margin-top: 4px;
-        }
-
-        .contact-box {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 12px;
-            padding: 20px;
-            margin-top: 25px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .contact-box h4 {
-            color: var(--accent-gold);
-            margin-bottom: 10px;
-        }
-
-        .contact-detail-item {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 8px;
-            font-size: 0.9rem;
-        }
-
-        .modal-social-icons {
-            display: flex;
-            gap: 12px;
-            margin-top: 14px;
-        }
-
-        .modal-social-icon-btn {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--pure-white);
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: 0.3s;
-        }
-
-        .modal-social-icon-btn:hover {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-            border-color: var(--accent-gold);
-            transform: translateY(-2px);
-        }
-
-        .action-btn-group {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-            flex-wrap: wrap;
-        }
-
-        .btn-modal {
-            flex: 1;
-            padding: 12px 20px;
-            border-radius: 10px;
-            font-weight: 700;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            transition: 0.3s;
-        }
-
-        .btn-modal-primary {
-            background: var(--accent-gold);
-            color: var(--text-dark);
-        }
-
-        .btn-modal-primary:hover {
-            background: #e5be3b;
-        }
-
-        .btn-modal-whatsapp {
-            background: #25D366;
-            color: #fff;
-        }
-
-        .btn-modal-whatsapp:hover {
-            background: #20ba5a;
+            color: var(--accent-gold); font-weight: 700; font-size: 0.95rem;
+            display: inline-flex; align-items: center; gap: 8px; margin-top: auto;
         }
 
         footer {
-            margin-top: auto;
-            padding: 25px 30px;
-            background: rgba(4, 16, 36, 0.85);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            text-align: center;
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.7);
+            margin-top: auto; padding: 25px 30px; background: rgba(4, 16, 36, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center;
+            font-size: 0.85rem; color: rgba(255, 255, 255, 0.7);
         }
     </style>
 </head>
 <body>
-
     <div class="flag-stripe-left"></div>
-
     <div class="page-wrapper">
-
-        <!-- Header -->
         <header>
             <div class="brand-logo-container">
                 <div class="brand-logo-img">
-                    <img src="logo.jpg" alt="MENAS Gruppe Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <i class="fa-solid fa-building" style="display:none; color: var(--accent-gold); font-size: 1.4rem;"></i>
+                    <img src="logo.jpg" alt="MENAS Gruppe Logo">
                 </div>
                 <div class="brand-text">
                     <h1>MENAS Gruppe</h1>
@@ -642,54 +157,28 @@
                 </div>
             </div>
 
-            <div class="header-right">
-                <!-- Custom Globe Icon Dropdown Menu -->
-                <div class="lang-dropdown-container">
-                    <button class="lang-toggle-btn" onclick="toggleLangMenu(event)">
-                        <i class="fa-solid fa-globe"></i> Sprache <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 4px;"></i>
-                    </button>
-                    <div class="lang-menu" id="langMenu">
-                        <a class="lang-option" onclick="changeLanguage('de')">🇩🇪 Deutsch</a>
-                        <a class="lang-option" onclick="changeLanguage('en')">🇬🇧 English</a>
-                        <a class="lang-option" onclick="changeLanguage('ur')">🇵🇰 اردو</a>
-                        <a class="lang-option" onclick="changeLanguage('tr')">🇹🇷 Türkçe</a>
-                        <a class="lang-option" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
-                        <a class="lang-option" onclick="changeLanguage('fr')">🇫🇷 Français</a>
-                        <a class="lang-option" onclick="changeLanguage('es')">🇪🇸 Español</a>
-                    </div>
-                </div>
-
-                <!-- Hidden Google Translate Element to handle actual translation engine -->
-                <div id="google_translate_element"></div>
-
-                <div class="header-contacts">
-                    <a href="https://wa.me/4915168684746" target="_blank" class="header-contact-item">
-                        <i class="fa-brands fa-whatsapp" style="color: #25D366; font-size: 1.1rem;"></i> WhatsApp
-                    </a>
-                    <a href="tel:+4915168684746" class="header-contact-item">
-                        <i class="fa-solid fa-phone"></i> Anrufen
-                    </a>
-                </div>
+            <div class="header-contacts">
+                <a href="https://wa.me/4915168684746" target="_blank" class="header-contact-item">
+                    <i class="fa-brands fa-whatsapp" style="color: #25D366; font-size: 1.1rem;"></i> WhatsApp
+                </a>
+                <a href="tel:+4915168684746" class="header-contact-item">
+                    <i class="fa-solid fa-phone"></i> Anrufen
+                </a>
             </div>
         </header>
 
-        <!-- Front Hero Section -->
         <section class="hero">
             <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Willkommen bei MENAS Gruppe</span>
             <h2>Wählen Sie Ihren Bereich</h2>
-            <p>Bitte wählen Sie unten einen unserer Geschäftsbereiche aus, um mehr über unsere Dienstleistungen zu erfahren.</p>
+            <p>Bitte wählen Sie unten einen unserer Geschäftsbereiche aus, um zur jeweiligen Website zu gelangen.</p>
         </section>
 
-        <!-- Front Page 2 Option Grid -->
         <main class="divisions-grid">
-
-            <!-- OPTION 1: MENAS Dienstleistungen -->
-            <div class="card" onclick="openModal('servicesModal')">
+            <a href="services/index.html" class="card">
                 <div>
                     <div class="card-header">
                         <div class="card-logo">
-                            <img src="service.PNG" alt="MENAS Dienstleistungen" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <i class="fa-solid fa-laptop" style="display:none; color: var(--pure-white); font-size: 1.8rem;"></i>
+                            <img src="service.PNG" alt="MENAS Dienstleistungen">
                         </div>
                         <div class="card-title-group">
                             <h3>MENAS Dienstleistungen</h3>
@@ -700,260 +189,36 @@
                     </p>
                 </div>
                 <div class="card-link">
-                    Leistungen anzeigen &rarr;
+                    Website öffnen &rarr;
                 </div>
-            </div>
+            </a>
 
-            <!-- OPTION 2: MENA's Gastronomy (Green Card) -->
-            <div class="card gastronomy-card" onclick="openModal('karachiModal')">
+            <a href="gastronomy/index.html" class="card gastronomy-card">
                 <div>
                     <div class="card-header">
                         <div class="card-logo">
-                            <img src="gast.jfif" alt="MENA's Gastronomy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                            <i class="fa-solid fa-bowl-food" style="display:none; color: var(--accent-gold); font-size: 1.8rem;"></i>
+                            <img src="gast.jfif" alt="Karachi Street Food — MENA's Gastronomy">
                         </div>
                         <div class="card-title-group">
-                            <h3>MENA's Gastronomy</h3>
+                            <h3>Karachi Street Food</h3>
                         </div>
                     </div>
                     <p class="card-description">
-                        Authentische traditionelle Gewürze und Spezialitäten direkt aus den kulinarischen Straßen Karachis.
+                        MENA's Gastronomy — Authentische traditionelle Gewürze und Spezialitäten direkt aus den Straßen Karachis.
                     </p>
                 </div>
                 <div class="card-link">
-                    MENA's Gastronomy anzeigen &rarr;
+                    Karachi Street Food öffnen &rarr;
                 </div>
-            </div>
-
+            </a>
         </main>
 
-        <!-- Footer -->
         <footer>
             <p>&copy; 2026 <strong>MENAS Gruppe</strong>. Alle Rechte vorbehalten.</p>
             <p style="font-size: 0.8rem; margin-top: 4px;">
                 Danziger Straße 21, 31737 Rinteln | E-Mail: menasgruppe@outlook.com | Tel: +49 151 68684746
             </p>
         </footer>
-
     </div>
-
-    <!-- MODAL 1: SERVICES POPUP -->
-    <div class="modal-overlay" id="servicesModal">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('servicesModal')"><i class="fa-solid fa-xmark"></i></button>
-            
-            <div class="modal-intro">
-                <div style="display: flex; align-items: center; gap: 15px;">
-                    <i class="fa-solid fa-briefcase" style="font-size: 2rem; color: var(--accent-gold);"></i>
-                    <div>
-                        <h2 style="font-size: 1.8rem;">MENAS Dienstleistungen</h2>
-                        <p style="color: var(--accent-gold); font-weight: 600;">Professionelle Dienstleistungen</p>
-                    </div>
-                </div>
-                <p>Ihr zuverlässiger Partner für IT-Netzwerkdienste, Videoüberwachung, Geschäftsunterstützung und Gebäudeservices in Deutschland.</p>
-            </div>
-
-            <div class="services-grid-popup">
-
-                <!-- IT-Netzwerkdienste -->
-                <div class="service-category">
-                    <div class="category-title">
-                        <i class="fa-solid fa-server"></i> IT-Netzwerkdienste
-                    </div>
-                    <div class="service-gallery">
-                        <img src="network.PNG" alt="Netzwerk" onerror="this.style.display='none';">
-                        <img src="cabling.PNG" alt="Verkabelung" onerror="this.style.display='none';">
-                    </div>
-                    <ul class="service-list">
-                        <li><i class="fa-solid fa-check"></i> Netzwerkdesign und -planung</li>
-                        <li><i class="fa-solid fa-check"></i> Hardwareinstallation und -konfiguration</li>
-                        <li><i class="fa-solid fa-check"></i> Verkabelung und Infrastruktur</li>
-                        <li><i class="fa-solid fa-check"></i> Netzwerksicherheit</li>
-                        <li><i class="fa-solid fa-check"></i> Fehlerbehebung und Wartung</li>
-                    </ul>
-                </div>
-
-                <!-- Videoüberwachung -->
-                <div class="service-category">
-                    <div class="category-title">
-                        <i class="fa-solid fa-video"></i> Videoüberwachung
-                    </div>
-                    <div class="service-gallery">
-                        <img src="cctv.PNG" alt="Videoüberwachung" onerror="this.style.display='none';">
-                    </div>
-                    <ul class="service-list">
-                        <li><i class="fa-solid fa-check"></i> IP-Kameras und Videoüberwachung</li>
-                        <li><i class="fa-solid fa-check"></i> DSGVO-konforme Einrichtung</li>
-                    </ul>
-                </div>
-
-                <!-- Geschäftsunterstützung & Allgemeine Dienstleistungen -->
-                <div class="service-category full-width">
-                    <div class="category-title">
-                        <i class="fa-solid fa-toolbox"></i> Geschäftsunterstützung & Allgemeine Dienstleistungen
-                    </div>
-                    <div class="service-gallery">
-                        <img src="website.PNG" alt="Website und Marketing" onerror="this.style.display='none';">
-                        <img src="online.PNG" alt="Onlinehandel" onerror="this.style.display='none';">
-                        <img src="cleaning.PNG" alt="Gebäudereinigung und Service" onerror="this.style.display='none';">
-                    </div>
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
-                        <ul class="service-list">
-                            <li><i class="fa-solid fa-check"></i> Social-Media-Marketing (Strategie und Management)</li>
-                            <li><i class="fa-solid fa-check"></i> Website-Erstellung (Design und Entwicklung)</li>
-                            <li><i class="fa-solid fa-check"></i> Onlinehandel / E-Commerce-Lösungen</li>
-                            <li><i class="fa-solid fa-check"></i> Gebäudeservice und Immobilienwartung</li>
-                        </ul>
-                        <ul class="service-list">
-                            <li><i class="fa-solid fa-check"></i> Möbelmontage und -aufbau</li>
-                            <li><i class="fa-solid fa-check"></i> Umzugshilfe und Unterstützung</li>
-                            <li><i class="fa-solid fa-check"></i> Gewerbliche und private Gebäudereinigung</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Contact inside Modal (MENAS Dienstleistungen) -->
-            <div class="contact-box">
-                <h4><i class="fa-solid fa-location-dot"></i> Kontakt & Standort</h4>
-                <div class="contact-detail-item">
-                    <i class="fa-solid fa-map-pin" style="color: var(--accent-gold);"></i>
-                    <span>Danziger Straße 21, 31737 Rinteln, Germany</span>
-                </div>
-                <div class="contact-detail-item">
-                    <i class="fa-solid fa-envelope" style="color: var(--accent-gold);"></i>
-                    <a href="mailto:menasgruppe@outlook.com" style="color: #fff; text-decoration: none;">menasgruppe@outlook.com</a>
-                </div>
-                <div class="contact-detail-item">
-                    <i class="fa-solid fa-phone" style="color: var(--accent-gold);"></i>
-                    <a href="tel:+4915168684746" style="color: #fff; text-decoration: none;">+49 151 68684746</a>
-                </div>
-                <div class="contact-detail-item">
-                    <i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i>
-                    <a href="https://menasgruppe.github.io" target="_blank" style="color: #fff; text-decoration: none;">menasgruppe.github.io</a>
-                </div>
-                <div class="modal-social-icons">
-                    <a href="https://www.tiktok.com/@menas.gruppe" target="_blank" rel="noopener noreferrer" class="modal-social-icon-btn" aria-label="TikTok">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
-                    <a href="https://www.instagram.com/menasgruppe/" target="_blank" rel="noopener noreferrer" class="modal-social-icon-btn" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- MODAL 2: MENA'S GASTRONOMY / KARACHI STREET FOOD POPUP -->
-    <div class="modal-overlay" id="karachiModal">
-        <div class="modal-content gastronomy-green">
-            <button class="modal-close" onclick="closeModal('karachiModal')"><i class="fa-solid fa-xmark"></i></button>
-            
-            <div class="modal-intro">
-                <div style="display: flex; align-items: center; gap: 15px;">
-                    <i class="fa-solid fa-utensils" style="font-size: 2rem; color: var(--accent-gold);"></i>
-                    <div>
-                        <h2 style="font-size: 1.8rem;">Karachi Street Food</h2>
-                        <p style="color: var(--accent-gold); font-weight: 600;">MENA's Gastronomy — Authentic Pakistani Culinary Experience</p>
-                    </div>
-                </div>
-                <p>Erleben Sie traditionelle Rezepte und echte Gewürze direkt aus den Straßen Karachis.</p>
-            </div>
-
-            <div class="service-category full-width">
-                <div class="category-title">
-                    <i class="fa-solid fa-fire"></i> Karachi Street Food — Highlight Spezialitäten
-                </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Traditionelle Biryani & Karahi Spezialitäten</li>
-                    <li><i class="fa-solid fa-check"></i> Authentische Pakistani Street Food Snacks</li>
-                    <li><i class="fa-solid fa-check"></i> Frische Zubereitung mit besten Zutaten</li>
-                    <li><i class="fa-solid fa-check"></i> Catering & Event-Service auf Anfrage</li>
-                </ul>
-            </div>
-
-            <div class="action-btn-group">
-                <a href="https://wa.me/4915168684746" target="_blank" class="btn-modal btn-modal-whatsapp">
-                    <i class="fa-brands fa-whatsapp"></i> Via WhatsApp Anfragen
-                </a>
-                <a href="tel:+4915168684746" class="btn-modal btn-modal-primary">
-                    <i class="fa-solid fa-phone"></i> Anrufen
-                </a>
-            </div>
-
-            <!-- Contact inside Modal (MENA's Gastronomy / Karachi Street Food) -->
-            <div class="contact-box">
-                <h4><i class="fa-solid fa-location-dot"></i> Standort & Kontakt</h4>
-                <div class="contact-detail-item">
-                    <i class="fa-solid fa-map-pin" style="color: var(--accent-gold);"></i>
-                    <span>Danziger Straße 21, 31737 Rinteln, Germany</span>
-                </div>
-                <div class="contact-detail-item">
-                    <i class="fa-solid fa-envelope" style="color: var(--accent-gold);"></i>
-                    <a href="mailto:menasgruppe@outlook.com" style="color: #fff; text-decoration: none;">menasgruppe@outlook.com</a>
-                </div>
-                <div class="contact-detail-item">
-                    <i class="fa-solid fa-globe" style="color: var(--accent-gold);"></i>
-                    <a href="https://menasgruppe.github.io" target="_blank" style="color: #fff; text-decoration: none;">menasgruppe.github.io</a>
-                </div>
-                <!-- Gastronomy Social Media Icons (Add Gastronomy TikTok/Instagram URLs here when ready) -->
-                <div class="modal-social-icons" id="gastronomySocialLinks"></div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Google Translate Initialization Script -->
-    <script type="text/javascript">
-        function googleTranslateElementInit() {
-            new google.translate.TranslateElement({
-                pageLanguage: 'de', 
-                includedLanguages: 'de,en,ur,tr,ar,fr,es', 
-                autoDisplay: false
-            }, 'google_translate_element');
-        }
-
-        // Toggle custom language menu dropdown
-        function toggleLangMenu(event) {
-            event.stopPropagation();
-            document.getElementById('langMenu').classList.toggle('show');
-        }
-
-        // Trigger Google Translate programmatically
-        function changeLanguage(langCode) {
-            var selectField = document.querySelector('.goog-te-combo');
-            if (selectField) {
-                selectField.value = langCode;
-                selectField.dispatchEvent(new Event('change'));
-            }
-            document.getElementById('langMenu').classList.remove('show');
-        }
-
-        // Close dropdown when clicking outside
-        window.onclick = function(event) {
-            if (!event.target.closest('.lang-dropdown-container')) {
-                var menu = document.getElementById('langMenu');
-                if (menu.classList.contains('show')) {
-                    menu.classList.remove('show');
-                }
-            }
-            // Close modals on outside click
-            if (event.target.classList.contains('modal-overlay')) {
-                event.target.classList.remove('active');
-            }
-        }
-    </script>
-    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-    <script>
-        function openModal(id) {
-            document.getElementById(id).classList.add('active');
-        }
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
-    </script>
 </body>
 </html>
