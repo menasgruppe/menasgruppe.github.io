@@ -56,8 +56,6 @@
         .brand-text h1 { font-size: 1.4rem; font-weight: 800; color: var(--logo-blue); }
         .brand-text span { font-size: 0.8rem; color: #5a6b82; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 600; }
 
-        .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-
         .lang-dropdown-container { position: relative; display: inline-block; }
 
         .lang-toggle-btn {
@@ -90,20 +88,6 @@
         .lang-option:hover { background: #f4f6f9; font-weight: 600; }
 
         #google_translate_element, .goog-te-banner-frame, .goog-te-gadget { display: none !important; }
-
-        .header-contacts { display: flex; gap: 10px; align-items: center; }
-
-        .header-contact-item {
-            display: flex; align-items: center; gap: 8px; font-size: 0.85rem;
-            color: var(--logo-blue); text-decoration: none;
-            background: #f4f6f9; padding: 8px 14px;
-            border-radius: 20px; transition: 0.3s;
-            border: 1px solid rgba(11, 44, 93, 0.2); font-weight: 600;
-        }
-
-        .header-contact-item:hover { background: var(--logo-blue); color: var(--pure-white); }
-
-        @media (max-width: 992px) { .header-contacts { display: none; } }
 
         .hero { padding: 55px 30px 30px; text-align: center; max-width: 1100px; margin: 0 auto; }
 
@@ -200,39 +184,27 @@
             </div>
         </div>
 
-        <div class="header-right">
-            <div class="lang-dropdown-container">
-                <button class="lang-toggle-btn" onclick="toggleLangMenu(event)">
-                    <i class="fa-solid fa-globe"></i> Sprache <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 4px;"></i>
-                </button>
-                <div class="lang-menu" id="langMenu">
-                    <a class="lang-option" onclick="changeLanguage('de')">🇩🇪 Deutsch</a>
-                    <a class="lang-option" onclick="changeLanguage('en')">🇬🇧 English</a>
-                    <a class="lang-option" onclick="changeLanguage('ur')">🇵🇰 اردو</a>
-                    <a class="lang-option" onclick="changeLanguage('tr')">🇹🇷 Türkçe</a>
-                    <a class="lang-option" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
-                    <a class="lang-option" onclick="changeLanguage('fr')">🇫🇷 Français</a>
-                    <a class="lang-option" onclick="changeLanguage('es')">🇪🇸 Español</a>
-                </div>
-            </div>
-
-            <div id="google_translate_element"></div>
-
-            <div class="header-contacts">
-                <a href="https://wa.me/4915168684746" target="_blank" class="header-contact-item">
-                    <i class="fa-brands fa-whatsapp" style="color: #25D366; font-size: 1.1rem;"></i> WhatsApp
-                </a>
-                <a href="tel:+4915168684746" class="header-contact-item">
-                    <i class="fa-solid fa-phone"></i> Anrufen
-                </a>
+        <div class="lang-dropdown-container">
+            <button class="lang-toggle-btn" onclick="toggleLangMenu(event)">
+                <i class="fa-solid fa-globe"></i> Sprache <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 4px;"></i>
+            </button>
+            <div class="lang-menu" id="langMenu">
+                <a class="lang-option" onclick="changeLanguage('de')">🇩🇪 Deutsch</a>
+                <a class="lang-option" onclick="changeLanguage('en')">🇬🇧 English</a>
+                <a class="lang-option" onclick="changeLanguage('ur')">🇵🇰 اردو</a>
+                <a class="lang-option" onclick="changeLanguage('tr')">🇹🇷 Türkçe</a>
+                <a class="lang-option" onclick="changeLanguage('ar')">🇸🇦 العربية</a>
+                <a class="lang-option" onclick="changeLanguage('fr')">🇫🇷 Français</a>
+                <a class="lang-option" onclick="changeLanguage('es')">🇪🇸 Español</a>
             </div>
         </div>
+        <div id="google_translate_element"></div>
     </header>
 
     <section class="hero">
-        <span class="hero-badge"><i class="fa-solid fa-sparkles"></i> Willkommen bei MENAS Gruppe</span>
-        <h2>Wählen Sie Ihren Bereich</h2>
-        <p>Bitte wählen Sie unten einen unserer Geschäftsbereiche aus, um zur jeweiligen Website zu gelangen.</p>
+        <span class="hero-badge"><i class="fa-solid fa-building"></i> MENAS Gruppe</span>
+        <h2>Unsere Geschäftsbereiche</h2>
+        <p>Wählen Sie den gewünschten Bereich aus, um zur jeweiligen Seite zu gelangen.</p>
     </section>
 
     <main class="divisions-grid">
@@ -247,11 +219,11 @@
                     </div>
                 </div>
                 <p class="card-description">
-                    Professionelle IT-Netzwerkdienste, Videoüberwachung, Gebäudeservice, Möbelmontage & Allgemeine Dienstleistungen.
+                    IT-Netzwerkdienste, Videoüberwachung, Gebäudeservice, Möbelmontage & Allgemeine Dienstleistungen.
                 </p>
             </div>
             <div class="card-link">
-                Website öffnen &rarr;
+                Bereich öffnen &rarr;
             </div>
         </a>
 
@@ -266,20 +238,17 @@
                     </div>
                 </div>
                 <p class="card-description">
-                    MENA's Gastronomy — Authentische traditionelle Gewürze und Spezialitäten direkt aus den Straßen Karachis.
+                    MENA's Gastronomy — Authentisches Pakistani Street Food, Spezialitäten und Catering.
                 </p>
             </div>
             <div class="card-link">
-                Karachi Street Food öffnen &rarr;
+                Bereich öffnen &rarr;
             </div>
         </a>
     </main>
 
     <footer>
         <p>&copy; 2026 <strong>MENAS Gruppe</strong>. Alle Rechte vorbehalten.</p>
-        <p style="font-size: 0.8rem; margin-top: 4px;">
-            Danziger Straße 21, 31737 Rinteln | E-Mail: menasgruppe@outlook.com | Tel: +49 151 68684746
-        </p>
     </footer>
 
     <script type="text/javascript">
