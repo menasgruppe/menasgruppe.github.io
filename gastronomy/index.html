@@ -187,28 +187,35 @@
             color: var(--text-dark);
         }
 
-        .drawer-category {
+        .drawer-deal-btn {
+            width: 100%;
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            border: none;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             margin-bottom: 18px;
+        }
+
+        .drawer-category {
+            margin-bottom: 16px;
         }
 
         .drawer-category-title {
             color: var(--accent-gold);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 800;
             text-transform: uppercase;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             display: flex;
             align-items: center;
             gap: 8px;
-        }
-
-        .drawer-category-title a {
-            color: var(--accent-gold);
-            text-decoration: none;
-        }
-
-        .drawer-category-title a:hover {
-            text-decoration: underline;
         }
 
         .drawer-items {
@@ -217,9 +224,9 @@
         }
 
         .drawer-items li {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: rgba(255, 255, 255, 0.92);
-            padding: 5px 0;
+            padding: 4px 0;
             border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
         }
 
@@ -228,7 +235,7 @@
         }
 
         .hero {
-            padding: 46px 25px 24px;
+            padding: 42px 25px 20px;
             text-align: center;
             max-width: 1000px;
             margin: 0 auto;
@@ -259,38 +266,88 @@
             display: inline-block; background: rgba(212, 175, 55, 0.15);
             color: var(--accent-gold); border: 1px solid var(--accent-gold);
             padding: 6px 16px; border-radius: 30px; font-size: 0.82rem; font-weight: 700;
-            margin-bottom: 16px; text-transform: uppercase;
+            margin-bottom: 14px; text-transform: uppercase;
         }
 
-        .hero h2 { font-size: 2.6rem; font-weight: 800; margin-bottom: 12px; }
-        .hero p { font-size: 1.08rem; color: rgba(255, 255, 255, 0.88); max-width: 720px; margin: 0 auto; line-height: 1.6; }
+        .hero h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+        .hero p { font-size: 1.05rem; color: rgba(255, 255, 255, 0.88); max-width: 720px; margin: 0 auto; line-height: 1.6; }
 
-        .container { max-width: 1120px; margin: 0 auto; padding: 10px 25px 60px; width: 100%; }
+        .container { max-width: 1120px; margin: 0 auto; padding: 14px 25px 60px; width: 100%; }
 
-        /* Timeline Banner right before Menu */
+        /* Full Timeline Picture Showcase */
         .timeline-showcase {
-            margin: 0 auto 38px;
+            margin: 0 auto 28px;
             border-radius: 20px;
             overflow: hidden;
             border: 1px solid var(--glass-border);
-            background: rgba(0, 24, 9, 0.55);
+            background: rgba(0, 24, 9, 0.45);
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
         }
 
         .timeline-showcase img {
             width: 100%;
-            max-height: 440px;
-            object-fit: cover;
+            height: auto;
             display: block;
         }
 
-        .section-heading {
+        /* Menu Option Button */
+        .menu-option-bar {
             text-align: center;
             margin-bottom: 24px;
         }
 
-        .section-heading h3 {
-            font-size: 1.85rem;
+        .menu-open-btn {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 24px rgba(212, 175, 55, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .menu-open-btn:hover {
+            transform: translateY(-2px);
+            background: #e5c14a;
+        }
+
+        /* Hidden until Menu is clicked */
+        .menu-collapsible-panel {
+            display: none;
+            margin-bottom: 35px;
+            animation: fadeInMenu 0.25s ease;
+        }
+
+        .menu-collapsible-panel.open {
+            display: block;
+        }
+
+        @keyframes fadeInMenu {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-panel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 14px 20px;
+            background: rgba(0, 24, 9, 0.72);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .menu-panel-top h3 {
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--accent-gold);
             display: inline-flex;
@@ -298,47 +355,201 @@
             gap: 10px;
         }
 
-        .menu-grid {
+        .menu-close-btn {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--pure-white);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-close-btn:hover {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
+        /* Interactive Deal Builder */
+        .deal-builder-card {
+            background: rgba(0, 24, 9, 0.76);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 26px;
+            margin-bottom: 24px;
+        }
+
+        .deal-badge {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .deal-builder-card h4 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 6px;
+        }
+
+        .deal-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.95rem;
+            margin-bottom: 22px;
+        }
+
+        .deal-step {
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .deal-step.locked {
+            opacity: 0.55;
+        }
+
+        .deal-step-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .option-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .choice-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--pure-white);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s ease;
+        }
+
+        .choice-btn:hover:not(:disabled) {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.18);
+        }
+
+        .choice-btn.selected {
+            background: var(--accent-gold);
+            color: var(--text-dark);
+            border-color: var(--accent-gold);
+        }
+
+        .choice-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .deal-summary-box {
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid var(--accent-gold);
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .deal-summary-box h5 {
+            color: var(--accent-gold);
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .summary-line {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            color: var(--pure-white);
+        }
+
+        .deal-actions {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-reset-deal {
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--pure-white);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-reset-deal:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .menu-extra-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 22px;
-            margin-bottom: 35px;
+            gap: 20px;
         }
 
-        @media (min-width: 640px) {
-            .menu-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        @media (min-width: 1000px) {
-            .menu-grid { grid-template-columns: repeat(3, 1fr); }
+        @media (min-width: 768px) {
+            .menu-extra-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         .gastro-card {
-            background: rgba(0, 24, 9, 0.52);
+            background: rgba(0, 24, 9, 0.62);
             backdrop-filter: blur(8px);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
-            padding: 24px;
+            padding: 22px;
         }
 
         .category-title {
-            font-size: 1.15rem; font-weight: 800; color: var(--accent-gold);
-            text-transform: uppercase; margin-bottom: 14px; padding-bottom: 10px;
+            font-size: 1.12rem; font-weight: 800; color: var(--accent-gold);
+            text-transform: uppercase; margin-bottom: 12px; padding-bottom: 8px;
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
             display: flex; align-items: center; gap: 10px;
         }
 
         .service-list { list-style: none; }
         .service-list li {
-            font-size: 0.96rem; color: rgba(255, 255, 255, 0.95);
-            margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px;
+            font-size: 0.95rem; color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 8px; display: flex; align-items: flex-start; gap: 10px;
             font-weight: 500;
         }
         .service-list li i { color: var(--accent-gold); margin-top: 4px; }
 
         .contact-section {
             margin-top: 20px;
-            background: rgba(0, 24, 9, 0.58);
+            background: rgba(0, 24, 9, 0.65);
             backdrop-filter: blur(8px);
             border: 1px solid var(--glass-border);
             border-radius: 18px;
@@ -378,26 +589,25 @@
     <aside class="left-menu-drawer" id="leftMenuDrawer" aria-label="Speisekarte Navigation">
         <div class="drawer-header">
             <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
-            <button class="close-drawer-btn" onclick="closeMenuDrawer()" aria-label="Menu schließen">
+            <button type="button" class="close-drawer-btn" onclick="closeMenuDrawer()" aria-label="Menu schließen">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
+        <button type="button" class="drawer-deal-btn" onclick="jumpToDeal()">
+            <span><i class="fa-solid fa-tags"></i> Deal's</span>
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
         <div class="drawer-category">
-            <div class="drawer-category-title">
-                <i class="fa-solid fa-bowl-rice"></i>
-                <a href="#cat-biryani" onclick="closeMenuDrawer()">Biryani</a>
-            </div>
+            <div class="drawer-category-title"><i class="fa-solid fa-bowl-rice"></i> Biryani</div>
             <ul class="drawer-items">
                 <li>Chicken Biryani</li>
             </ul>
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title">
-                <i class="fa-solid fa-burger"></i>
-                <a href="#cat-bun-kabab" onclick="closeMenuDrawer()">Bun Kabab</a>
-            </div>
+            <div class="drawer-category-title"><i class="fa-solid fa-burger"></i> Bun Kabab</div>
             <ul class="drawer-items">
                 <li>Chicken Shami Kabab</li>
                 <li>Chicken Shami Kabab with Egg</li>
@@ -407,10 +617,7 @@
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title">
-                <i class="fa-solid fa-fire-burner"></i>
-                <a href="#cat-rolls" onclick="closeMenuDrawer()">Rolls</a>
-            </div>
+            <div class="drawer-category-title"><i class="fa-solid fa-fire-burner"></i> Rolls</div>
             <ul class="drawer-items">
                 <li>Chicken Tikka</li>
                 <li>Chicken Fajita</li>
@@ -418,20 +625,14 @@
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title">
-                <i class="fa-solid fa-bread-slice"></i>
-                <a href="#cat-club-sandwich" onclick="closeMenuDrawer()">Club Sandwhich</a>
-            </div>
+            <div class="drawer-category-title"><i class="fa-solid fa-bread-slice"></i> Club Sandwhich</div>
             <ul class="drawer-items">
                 <li>Club Sandwhich</li>
             </ul>
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title">
-                <i class="fa-solid fa-plate-wheat"></i>
-                <a href="#cat-appetizers" onclick="closeMenuDrawer()">Appetizers</a>
-            </div>
+            <div class="drawer-category-title"><i class="fa-solid fa-plate-wheat"></i> Appetizers</div>
             <ul class="drawer-items">
                 <li>Chicken Samosa</li>
                 <li>Chicken Roll</li>
@@ -440,10 +641,7 @@
         </div>
 
         <div class="drawer-category">
-            <div class="drawer-category-title">
-                <i class="fa-solid fa-ice-cream"></i>
-                <a href="#cat-desert" onclick="closeMenuDrawer()">Desert</a>
-            </div>
+            <div class="drawer-category-title"><i class="fa-solid fa-ice-cream"></i> Desert</div>
             <ul class="drawer-items">
                 <li>Kheer</li>
                 <li>Gulab Jamon</li>
@@ -500,77 +698,129 @@
     </section>
 
     <main class="container">
+        <!-- Full Timeline Picture on Front -->
         <div class="timeline-showcase">
             <img src="../timeline.pic" alt="Karachi Street Food Timeline">
         </div>
 
-        <div id="menu" class="section-heading">
-            <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
+        <!-- Menu Option Button (opens menu when clicked) -->
+        <div id="menu" class="menu-option-bar">
+            <button type="button" class="menu-open-btn" id="menuOpenBtn" onclick="toggleMenuPanel()">
+                <i class="fa-solid fa-utensils"></i> Menu öffnen <i class="fa-solid fa-chevron-down" id="menuBtnIcon"></i>
+            </button>
         </div>
 
-        <div class="menu-grid">
-
-            <div class="gastro-card" id="cat-biryani">
-                <div class="category-title">
-                    <i class="fa-solid fa-bowl-rice"></i> Biryani
-                </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Chicken Biryani</li>
-                </ul>
+        <!-- Hidden Menu Content -->
+        <div class="menu-collapsible-panel" id="menuCollapsiblePanel">
+            <div class="menu-panel-top">
+                <h3><i class="fa-solid fa-utensils"></i> Menu</h3>
+                <button type="button" class="menu-close-btn" onclick="closeMenuPanel()">
+                    <i class="fa-solid fa-xmark"></i> Menu schließen
+                </button>
             </div>
 
-            <div class="gastro-card" id="cat-bun-kabab">
-                <div class="category-title">
-                    <i class="fa-solid fa-burger"></i> Bun Kabab
+            <!-- Interactive Deal's Section -->
+            <div class="deal-builder-card" id="deal-section">
+                <span class="deal-badge"><i class="fa-solid fa-tags"></i> Deal's</span>
+                <h4>Biryani Deal — Selbst zusammenstellen</h4>
+                <p class="deal-subtitle">Wählen Sie zuerst Biryani, danach Raita oder Salat und zum Schluss Kheer oder Gulab Jamon.</p>
+
+                <!-- Step 1: Biryani -->
+                <div class="deal-step" id="stepBiryani">
+                    <div class="deal-step-title">
+                        <span>1. Biryani wählen</span>
+                    </div>
+                    <div class="option-pills">
+                        <button type="button" class="choice-btn" data-group="biryani" data-value="Chicken Biryani" onclick="selectDealOption('biryani', 'Chicken Biryani', this)">
+                            <i class="fa-solid fa-bowl-rice"></i> Chicken Biryani
+                        </button>
+                    </div>
                 </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab</li>
-                    <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab with Egg</li>
-                    <li><i class="fa-solid fa-check"></i> Beef Shami Kabab</li>
-                    <li><i class="fa-solid fa-check"></i> Beef Shami Kabab with Egg</li>
-                </ul>
+
+                <!-- Step 2: Raita or Salat -->
+                <div class="deal-step locked" id="stepSide">
+                    <div class="deal-step-title">
+                        <span>2. Raita oder Salat wählen</span>
+                    </div>
+                    <div class="option-pills">
+                        <button type="button" class="choice-btn" id="btnRaita" data-group="side" data-value="Raita" disabled onclick="selectDealOption('side', 'Raita', this)">
+                            <i class="fa-solid fa-mortar-pestle"></i> Raita
+                        </button>
+                        <button type="button" class="choice-btn" id="btnSalat" data-group="side" data-value="Salat" disabled onclick="selectDealOption('side', 'Salat', this)">
+                            <i class="fa-solid fa-leaf"></i> Salat
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Desert (Kheer or Gulab Jamon) -->
+                <div class="deal-step locked" id="stepDesert">
+                    <div class="deal-step-title">
+                        <span>3. Desert wählen (Kheer oder Gulab Jamon)</span>
+                    </div>
+                    <div class="option-pills">
+                        <button type="button" class="choice-btn" id="btnKheer" data-group="desert" data-value="Kheer" disabled onclick="selectDealOption('desert', 'Kheer', this)">
+                            <i class="fa-solid fa-bowl-food"></i> Kheer
+                        </button>
+                        <button type="button" class="choice-btn" id="btnGulabJamon" data-group="desert" data-value="Gulab Jamon" disabled onclick="selectDealOption('desert', 'Gulab Jamon', this)">
+                            <i class="fa-solid fa-cookie-bite"></i> Gulab Jamon
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deal Summary -->
+                <div class="deal-summary-box" id="dealSummaryBox">
+                    <h5><i class="fa-solid fa-clipboard-check"></i> Ihre Deal-Auswahl</h5>
+                    <div class="summary-line"><strong>Biryani:</strong> <span id="sumBiryani">Noch nicht gewählt</span></div>
+                    <div class="summary-line"><strong>Raita / Salat:</strong> <span id="sumSide">Noch nicht gewählt</span></div>
+                    <div class="summary-line"><strong>Desert:</strong> <span id="sumDesert">Noch nicht gewählt</span></div>
+
+                    <div class="deal-actions">
+                        <a id="whatsappDealLink" href="https://wa.me/4915168684746" target="_blank" class="btn-cta btn-whatsapp">
+                            <i class="fa-brands fa-whatsapp"></i> Deal per WhatsApp anfragen
+                        </a>
+                        <button type="button" class="btn-reset-deal" onclick="resetDealSelection()">
+                            <i class="fa-solid fa-rotate-left"></i> Auswahl zurücksetzen
+                        </button>
+                    </div>
+                </div>
             </div>
 
-            <div class="gastro-card" id="cat-rolls">
-                <div class="category-title">
-                    <i class="fa-solid fa-fire-burner"></i> Rolls
+            <!-- Additional Menu Categories -->
+            <div class="menu-extra-grid">
+                <div class="gastro-card">
+                    <div class="category-title"><i class="fa-solid fa-burger"></i> Bun Kabab</div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab</li>
+                        <li><i class="fa-solid fa-check"></i> Chicken Shami Kabab with Egg</li>
+                        <li><i class="fa-solid fa-check"></i> Beef Shami Kabab</li>
+                        <li><i class="fa-solid fa-check"></i> Beef Shami Kabab with Egg</li>
+                    </ul>
                 </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Chicken Tikka</li>
-                    <li><i class="fa-solid fa-check"></i> Chicken Fajita</li>
-                </ul>
-            </div>
 
-            <div class="gastro-card" id="cat-club-sandwich">
-                <div class="category-title">
-                    <i class="fa-solid fa-bread-slice"></i> Club Sandwhich
+                <div class="gastro-card">
+                    <div class="category-title"><i class="fa-solid fa-fire-burner"></i> Rolls</div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Chicken Tikka</li>
+                        <li><i class="fa-solid fa-check"></i> Chicken Fajita</li>
+                    </ul>
                 </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Club Sandwhich</li>
-                </ul>
-            </div>
 
-            <div class="gastro-card" id="cat-appetizers">
-                <div class="category-title">
-                    <i class="fa-solid fa-plate-wheat"></i> Appetizers
+                <div class="gastro-card">
+                    <div class="category-title"><i class="fa-solid fa-bread-slice"></i> Club Sandwhich</div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Club Sandwhich</li>
+                    </ul>
                 </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Chicken Samosa</li>
-                    <li><i class="fa-solid fa-check"></i> Chicken Roll</li>
-                    <li><i class="fa-solid fa-check"></i> Potato Samosa</li>
-                </ul>
-            </div>
 
-            <div class="gastro-card" id="cat-desert">
-                <div class="category-title">
-                    <i class="fa-solid fa-ice-cream"></i> Desert
+                <div class="gastro-card">
+                    <div class="category-title"><i class="fa-solid fa-plate-wheat"></i> Appetizers</div>
+                    <ul class="service-list">
+                        <li><i class="fa-solid fa-check"></i> Chicken Samosa</li>
+                        <li><i class="fa-solid fa-check"></i> Chicken Roll</li>
+                        <li><i class="fa-solid fa-check"></i> Potato Samosa</li>
+                    </ul>
                 </div>
-                <ul class="service-list">
-                    <li><i class="fa-solid fa-check"></i> Kheer</li>
-                    <li><i class="fa-solid fa-check"></i> Gulab Jamon</li>
-                </ul>
             </div>
-
         </div>
 
         <div class="contact-section">
@@ -593,6 +843,110 @@
     </footer>
 
     <script type="text/javascript">
+        var dealSelection = {
+            biryani: null,
+            side: null,
+            desert: null
+        };
+
+        function updateDealUI() {
+            var hasBiryani = Boolean(dealSelection.biryani);
+            var hasSide = Boolean(dealSelection.side);
+
+            // Step 1 buttons
+            document.querySelectorAll('[data-group="biryani"]').forEach(function(btn) {
+                btn.classList.toggle('selected', btn.dataset.value === dealSelection.biryani);
+            });
+
+            // Step 2 state
+            var stepSide = document.getElementById('stepSide');
+            stepSide.classList.toggle('locked', !hasBiryani);
+            document.querySelectorAll('[data-group="side"]').forEach(function(btn) {
+                btn.disabled = !hasBiryani;
+                btn.classList.toggle('selected', btn.dataset.value === dealSelection.side);
+            });
+
+            // Step 3 state
+            var stepDesert = document.getElementById('stepDesert');
+            stepDesert.classList.toggle('locked', !hasSide);
+            document.querySelectorAll('[data-group="desert"]').forEach(function(btn) {
+                btn.disabled = !hasSide;
+                btn.classList.toggle('selected', btn.dataset.value === dealSelection.desert);
+            });
+
+            // Summary text
+            document.getElementById('sumBiryani').textContent = dealSelection.biryani || 'Noch nicht gewählt';
+            document.getElementById('sumSide').textContent = dealSelection.side || 'Noch nicht gewählt';
+            document.getElementById('sumDesert').textContent = dealSelection.desert || 'Noch nicht gewählt';
+
+            // WhatsApp message
+            var parts = [];
+            if (dealSelection.biryani) parts.push('Biryani: ' + dealSelection.biryani);
+            if (dealSelection.side) parts.push('Beilage: ' + dealSelection.side);
+            if (dealSelection.desert) parts.push('Desert: ' + dealSelection.desert);
+
+            var msg = parts.length
+                ? 'Hallo Karachi Street Food, ich möchte folgendes Deal anfragen: ' + parts.join(', ')
+                : 'Hallo Karachi Street Food, ich möchte ein Deal anfragen.';
+            document.getElementById('whatsappDealLink').href =
+                'https://wa.me/4915168684746?text=' + encodeURIComponent(msg);
+        }
+
+        function selectDealOption(group, value, btnEl) {
+            if (btnEl && btnEl.disabled) return;
+
+            if (group === 'biryani') {
+                dealSelection.biryani = value;
+            } else if (group === 'side') {
+                if (!dealSelection.biryani) return;
+                dealSelection.side = value;
+            } else if (group === 'desert') {
+                if (!dealSelection.side) return;
+                dealSelection.desert = value;
+            }
+
+            updateDealUI();
+        }
+
+        function resetDealSelection() {
+            dealSelection.biryani = null;
+            dealSelection.side = null;
+            dealSelection.desert = null;
+            updateDealUI();
+        }
+
+        function setMenuPanelState(isOpen) {
+            var panel = document.getElementById('menuCollapsiblePanel');
+            var btn = document.getElementById('menuOpenBtn');
+            if (isOpen) {
+                panel.classList.add('open');
+                btn.innerHTML = '<i class="fa-solid fa-utensils"></i> Menu schließen <i class="fa-solid fa-chevron-up"></i>';
+            } else {
+                panel.classList.remove('open');
+                btn.innerHTML = '<i class="fa-solid fa-utensils"></i> Menu öffnen <i class="fa-solid fa-chevron-down" id="menuBtnIcon"></i>';
+            }
+        }
+
+        function toggleMenuPanel() {
+            var panel = document.getElementById('menuCollapsiblePanel');
+            setMenuPanelState(!panel.classList.contains('open'));
+        }
+
+        function closeMenuPanel() {
+            setMenuPanelState(false);
+        }
+
+        function jumpToDeal() {
+            closeMenuDrawer();
+            setMenuPanelState(true);
+            setTimeout(function() {
+                var dealEl = document.getElementById('deal-section');
+                if (dealEl) {
+                    dealEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }, 80);
+        }
+
         function openMenuDrawer(event) {
             if (event) event.stopPropagation();
             document.getElementById('leftMenuDrawer').classList.add('open');
@@ -607,6 +961,7 @@
         document.addEventListener('keydown', function(event) {
             if (event.key === 'Escape') {
                 closeMenuDrawer();
+                closeMenuPanel();
             }
         });
 
@@ -651,6 +1006,8 @@
                 }
             }
         }
+
+        updateDealUI();
     </script>
     <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
